@@ -24,6 +24,42 @@ const ImgPanel=({label,sub,h='h-[300px] md:h-[340px]',tone='from-[#c9c9c9] via-[
   <div className="absolute inset-0 opacity-30" style={{background:'radial-gradient(circle at 30% 20%,#fff 0,transparent 45%),radial-gradient(circle at 75% 30%,#ffd9b0 0,transparent 40%)'}}/>
   {label&&<div className="absolute bottom-0 left-0 right-0 p-5 text-white"><p className="text-[20px] font-semibold">{label}</p>{sub&&<p className="mt-1 text-sm text-white/85">{sub}</p>}</div>}
  </div>);
+const CallbackForm=()=>{
+ const [status,setStatus]=useState('');
+ const inputClass='h-11 w-full border border-[#ccc] bg-white px-3 text-[15px] text-black outline-none placeholder:text-[#666] focus:border-[#893f22] focus:ring-2 focus:ring-[#893f22]/20';
+ const submit=(event)=>{
+  event.preventDefault();
+  const data=new FormData(event.currentTarget);
+  const email=String(data.get('email')||'').trim();
+  const phone=String(data.get('phone')||'').replace(/\D/g,'');
+  if(!/^\S+@\S+\.\S+$/.test(email)){
+   setStatus('Please enter a valid Email ID.');
+   return;
+  }
+  if(phone.length<10){
+   setStatus('Please enter a valid Phone Number.');
+   return;
+  }
+  setStatus('Online submission is not available yet. Please call +91 9810204292 to request a callback.');
+ };
+ return <form onSubmit={submit} className="bg-white p-5 text-black shadow-2xl md:p-6" aria-label="Request a Callback">
+  <h2 className="mb-4 text-[20px] font-bold leading-tight">Request a Callback</h2>
+  <div className="grid gap-3">
+   <label className="sr-only" htmlFor="callback-full-name">Full Name</label>
+   <input id="callback-full-name" name="fullName" required autoComplete="name" placeholder="Full Name" className={inputClass}/>
+   <label className="sr-only" htmlFor="callback-email">Email ID</label>
+   <input id="callback-email" name="email" required type="email" autoComplete="email" placeholder="Email ID" className={inputClass}/>
+   <label className="sr-only" htmlFor="callback-city">City</label>
+   <input id="callback-city" name="city" required autoComplete="address-level2" placeholder="City" className={inputClass}/>
+   <label className="sr-only" htmlFor="callback-phone">Phone Number</label>
+   <input id="callback-phone" name="phone" required type="tel" autoComplete="tel" inputMode="tel" placeholder="Phone Number" className={inputClass}/>
+   <label className="sr-only" htmlFor="callback-job-title">Job Title</label>
+   <input id="callback-job-title" name="jobTitle" required autoComplete="organization-title" placeholder="Job Title" className={inputClass}/>
+   <button type="submit" className="h-11 bg-[#893f22] px-6 text-[14px] font-bold text-white hover:bg-[#74331a] focus:outline-none focus:ring-2 focus:ring-[#893f22] focus:ring-offset-2">Submit</button>
+  </div>
+  {status&&<p role="status" className="mt-3 text-[14px] leading-relaxed text-[#8a1f11]">{status} {status.startsWith('Online')&&<a href="tel:+919810204292" className="font-bold underline">Call now</a>}</p>}
+ </form>;
+};
 
 export default function Sections(){
  const [menu,setMenu]=useState(false),[caseTab,setCaseTab]=useState(0),[currTab,setCurrTab]=useState(0),[openMod,setOpenMod]=useState(-1),[faqCat,setFaqCat]=useState(0),[openFaq,setOpenFaq]=useState(-1),[investor,setInvestor]=useState(0);
@@ -61,17 +97,8 @@ export default function Sections(){
       </div>
      </div>
     </div>
-    <div className="pb-10 lg:pt-[120px]">
-     <div className="relative aspect-[504/260] w-full overflow-hidden bg-gradient-to-br from-[#e8ded2] via-[#b9a48c] to-[#4a3524] shadow-2xl">
-      <div aria-hidden className="absolute bottom-0 left-[8%] h-[72%] w-[26%] rounded-t-full bg-[#2b2b2b]"/>
-      <div aria-hidden className="absolute bottom-0 right-[8%] h-[72%] w-[26%] rounded-t-full bg-[#1f1f1f]"/>
-      <div className="absolute inset-x-0 top-[12%] text-center text-white" style={{textShadow:'0 1px 8px rgba(0,0,0,.5)'}}>
-       <p className="text-[20px] font-bold leading-tight md:text-[26px]">What Is<br/>Online PGP<br/>In Business &amp; AI</p></div>
-      <div aria-hidden className="absolute left-1/2 top-[52%] flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white text-white">▶</div>
-      <span className="absolute bottom-4 left-4 bg-white px-3 py-1 text-[12px] font-semibold text-black">ex&nbsp; | &nbsp;Consulting</span>
-      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#e85d04] px-2 py-1 text-[12px] font-bold text-white">In 2 Minutes</span>
-      <span className="absolute bottom-4 right-4 bg-white px-3 py-1 text-[12px] font-semibold text-black">ex&nbsp; | &nbsp;Finance</span>
-     </div>
+    <div className="pb-10 lg:pt-[72px]">
+     <CallbackForm/>
     </div>
    </div>
   </div>
