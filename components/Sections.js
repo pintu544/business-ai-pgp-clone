@@ -53,8 +53,8 @@ export default function Sections(){
       <ul className="flex flex-col gap-3 text-[15px] text-white md:flex-row md:flex-wrap md:gap-8">
        <li>▭&nbsp; Online Program</li><li>🎓&nbsp; For Tech &amp; Non-Tech Roles</li><li>⇄&nbsp; Role Specific Path</li></ul>
       <div className="mt-6 flex flex-col gap-3 pb-8 md:flex-row md:pb-10">
-       <a href="#faq" className="inline-flex h-10 items-center justify-center border border-black/60 bg-white px-8 text-[13px] font-semibold uppercase tracking-[.14em] text-[#3b0b00] md:h-[54px] md:w-[240px]">Request a Callback</a>
-       <a href="#curriculum" className="inline-flex h-10 items-center justify-center bg-[#893f22] px-8 text-[13px] font-semibold uppercase tracking-[.14em] text-white md:h-[54px] md:w-[249px]">Download Brochure</a>
+       <a href="#faq" className="inline-flex h-10 items-center justify-center whitespace-nowrap border border-black/60 bg-white px-6 text-[13px] font-semibold uppercase tracking-[.14em] text-[#3b0b00] md:h-[54px] md:w-[240px]">Request a Callback</a>
+       <a href="#curriculum" className="inline-flex h-10 items-center justify-center whitespace-nowrap bg-[#893f22] px-6 text-[13px] font-semibold uppercase tracking-[.14em] text-white md:h-[54px] md:w-[249px]">Download Brochure</a>
       </div>
      </div>
     </div>
