@@ -3,6 +3,8 @@ import {useState} from 'react';
 import Image from 'next/image';
 
 const BROWN='#893f22', DARK='#380d02';
+const IMG={workshop:'/images/pgp-workshop.webp',boardroom:'/images/pgp-boardroom.webp',community:'/images/pgp-community.webp',mentorWoman:'/images/pgp-mentor-woman.webp',mentorMan:'/images/pgp-mentor-man.webp',immersion:'/images/pgp-immersion.webp',capstone:'/images/pgp-capstone.webp',alumniWoman:'/images/pgp-alumni-woman.webp'};
+const Fill=({src,alt='',pos='center'})=><Image src={src} alt={alt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" style={{objectPosition:pos}}/>;
 const wrap='mx-auto w-full max-w-[1216px] px-4 md:px-0';
 const Eyebrow=({children,light})=><p className={`text-[13px] font-medium uppercase tracking-[.18em] ${light?'text-white/90':'text-black'}`}>{children}</p>;
 const H2=({children,light,className=''})=><h2 className={`mt-3 text-[30px] font-medium leading-[1.15] tracking-tight md:text-[40px] ${light?'text-white':'text-black'} ${className}`}>{children}</h2>;
@@ -19,9 +21,10 @@ const NumCard=({n,title,items,tall})=>(
   <p className="text-[18px] font-bold text-[#893f22]">{n}</p>
   <h3 className="mt-3 text-[20px] font-semibold leading-snug text-[#212121] md:text-[24px]">{title}</h3>
   <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#666] md:text-[16px]">{items.map(i=><li key={i}>{i}</li>)}</ul></div>);
-const ImgPanel=({label,sub,h='h-[300px] md:h-[340px]',tone='from-[#c9c9c9] via-[#9a9a9a] to-[#3d3d3d]'})=>(
- <div aria-hidden className={`relative overflow-hidden bg-gradient-to-b ${tone} ${h}`}>
-  <div className="absolute inset-0 opacity-30" style={{background:'radial-gradient(circle at 30% 20%,#fff 0,transparent 45%),radial-gradient(circle at 75% 30%,#ffd9b0 0,transparent 40%)'}}/>
+const ImgPanel=({label,sub,h='h-[300px] md:h-[340px]',src=IMG.workshop,pos})=>(
+ <div className={`relative overflow-hidden ${h}`}>
+  <Fill src={src} pos={pos}/>
+  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"/>
   {label&&<div className="absolute bottom-0 left-0 right-0 p-5 text-white"><p className="text-[20px] font-semibold">{label}</p>{sub&&<p className="mt-1 text-sm text-white/85">{sub}</p>}</div>}
  </div>);
 const CallbackForm=()=>{
@@ -111,8 +114,9 @@ export default function Sections(){
  </section>
 
  {/* Placement */}
- <section className="relative overflow-hidden bg-gradient-to-b from-[#6b5a4a] via-[#3a2a1e] to-[#1c0d04]">
-  <div aria-hidden className="absolute inset-0 opacity-40" style={{background:'radial-gradient(circle at 15% 30%,#d9c2a3 0,transparent 35%),radial-gradient(circle at 45% 20%,#b99b78 0,transparent 30%),radial-gradient(circle at 80% 35%,#cbb391 0,transparent 35%)'}}/>
+ <section className="relative overflow-hidden">
+  <Fill src={IMG.boardroom} alt="Professionals in a boardroom"/>
+  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1c0d04]/95 via-[#3a2a1e]/55 to-black/20"/>
   <div className={`relative ${wrap} flex min-h-[430px] flex-col justify-end pb-12 pt-24 md:min-h-[519px] md:flex-row md:items-end md:justify-between`}>
    <div className="max-w-[420px]"><h2 className="text-[30px] font-semibold leading-tight text-white md:text-[40px]">Outcomes Report 2026</h2>
     <p className="mt-4 text-[16px] leading-relaxed text-white/90">A focus on skills that make you more valuable, across every business function. <span className="text-white/60">(Illustrative)</span></p></div>
@@ -132,8 +136,10 @@ export default function Sections(){
    {[['Product Manager Shift','Roadmaps, specs, sprint delivery','Designing AI-first workflows and shipping with agents'],
      ['Marketing Lead Shift','Campaigns, brand, performance','AI-led personalisation and measurable funnels'],
      ['Operations Shift','Planning, vendors, execution','Forecasting and automation across the chain'],
-     ['Finance Shift','Reporting, budgets, controls','AI-assisted analysis and faster decisions']].map(([t,a,b])=>(
-    <div key={t} className="relative h-[300px] overflow-hidden bg-gradient-to-b from-[#e6e6e6] via-[#8f8f8f] to-[#222] md:h-[420px]">
+     ['Finance Shift','Reporting, budgets, controls','AI-assisted analysis and faster decisions']].map(([t,a,b],i)=>(
+    <div key={t} className="relative h-[300px] overflow-hidden md:h-[420px]">
+     <Fill src={[IMG.workshop,IMG.community,IMG.capstone,IMG.boardroom][i]} pos={['center','top','center','center'][i]}/>
+     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"/>
      <span className="absolute left-5 top-5 bg-black px-3 py-2 text-[12px] font-semibold uppercase tracking-[.14em] text-white">{t} →</span>
      <div className="absolute bottom-0 grid w-full grid-cols-2 gap-4 p-5 text-white">
       <div><span className="bg-white px-2 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#893f22]">Core today</span><p className="mt-2 text-[14px]">{a}</p></div>
@@ -168,7 +174,7 @@ export default function Sections(){
    <div aria-hidden className="absolute bottom-6 left-[19px] top-2 w-px bg-[#e5e5e5] md:left-[19px]"/>
    {[['Option 1 · AI-Powered','Product Management','Leverage AI to accelerate product discovery, prioritisation, and roadmap execution.',['AI-assisted product discovery','Conduct AI-assisted user research','Generate product roadmaps']],
      ['Option 2 · AI-Powered','Marketing & Growth','Use AI to optimise campaigns, personalise experiences, and drive growth.',['AI-driven campaign execution','Personalisation at scale','Growth experimentation with AI']],
-     ['Option 3 · AI-Powered','Supply Chain Management','Apply AI to improve forecasting, inventory planning, and operational efficiency.',['Predict demand accurately','Optimise inventory intelligently','Streamline operations with AI']]].map(([opt,name,desc,items])=>(
+     ['Option 3 · AI-Powered','Supply Chain Management','Apply AI to improve forecasting, inventory planning, and operational efficiency.',['Predict demand accurately','Optimise inventory intelligently','Streamline operations with AI']]].map(([opt,name,desc,items],i)=>(
     <div key={name} className="relative grid gap-8 md:grid-cols-2 md:gap-16">
      <div className="pl-14 md:pl-[68px]">
       <span aria-hidden className="absolute left-0 top-1 h-10 w-10 bg-[#893f22]"/>
@@ -176,7 +182,7 @@ export default function Sections(){
       <p className="mt-3 max-w-[460px] text-[16px] leading-relaxed text-[#666]">{desc}</p>
       <ol className="mt-6 space-y-3">{items.map((x,i)=><li key={x} className="flex gap-4 text-[16px]"><span className="font-bold text-[#893f22]">0{i+1}</span>{x}</li>)}</ol>
      </div>
-     <ImgPanel h="h-[240px] md:h-[340px]"/>
+     <ImgPanel h="h-[240px] md:h-[340px]" src={[IMG.workshop,IMG.community,IMG.boardroom][i]}/>
     </div>))}
   </div>
  </section>
@@ -191,10 +197,11 @@ export default function Sections(){
     <div key={b} className="border border-[#e2e2e2] bg-[#fcfcfc] p-6"><p className="text-[28px] font-semibold text-[#893f22]">{a}</p><p className="mt-2 text-[13px] uppercase tracking-[.12em] text-[#666]">{b}</p></div>))}
   </div>
   <div className="mt-4 flex gap-4 overflow-x-auto no-scrollbar pb-2">
-   {[['A. Learner','Product Manager','Tech'],['B. Learner','Growth Lead','Consumer'],['C. Learner','Ops Manager','Logistics'],['D. Learner','Strategy Associate','Consulting'],['E. Learner','Founder','Startup'],['F. Learner','Finance Lead','BFSI']].map(([n,r,c])=>(
-    <div key={n} className="flex h-[240px] w-[300px] shrink-0 flex-col justify-end border border-[#e2e2e2] bg-gradient-to-b from-[#f3ece5] to-[#d8c6b2] p-5 md:w-[350px]">
-     <div aria-hidden className="mb-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#893f22] text-[22px] font-bold text-white">{n[0]}</div>
-     <p className="text-[18px] font-semibold">{n}</p><p className="text-[14px] text-[#555]">{r} · {c} <span className="text-[#999]">(placeholder)</span></p></div>))}
+   {[['A. Learner','Product Manager','Tech'],['B. Learner','Growth Lead','Consumer'],['C. Learner','Ops Manager','Logistics'],['D. Learner','Strategy Associate','Consulting'],['E. Learner','Founder','Startup'],['F. Learner','Finance Lead','BFSI']].map(([n,r,c],i)=>(
+    <div key={n} className="relative flex h-[240px] w-[300px] shrink-0 flex-col justify-end overflow-hidden border border-[#e2e2e2] p-5 md:w-[350px]">
+     <Fill src={[IMG.alumniWoman,IMG.mentorMan,IMG.mentorWoman,IMG.community,IMG.workshop,IMG.boardroom][i]} pos="top"/>
+     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"/>
+     <div className="relative text-white"><p className="text-[18px] font-semibold">{r}</p><p className="text-[14px] text-white/85">{c}</p></div></div>))}
   </div>
  </section>
  <div className="pb-16 md:pb-20"><CtaBar text="Get expert consultation to become AI first at your role"/></div>
@@ -238,7 +245,9 @@ export default function Sections(){
   </div>
   <div className="mt-6 flex gap-4 overflow-x-auto no-scrollbar pb-2">
    {['Decode a pricing strategy for price-sensitive emerging markets.','Analyse the key factors driving customer retention.','Unpack the strategic moves behind a digital delivery playbook.','Redesign onboarding to lift week-one activation.','Forecast demand for a quick-commerce network.'].map((t,i)=>(
-    <div key={t} className="relative h-[420px] w-[300px] shrink-0 overflow-hidden border border-[#ddd] bg-gradient-to-b from-white via-[#cfcfcf] to-[#555] md:h-[460px] md:w-[350px]">
+    <div key={t} className="relative h-[420px] w-[300px] shrink-0 overflow-hidden border border-[#ddd] md:h-[460px] md:w-[350px]">
+     <Fill src={[IMG.boardroom,IMG.workshop,IMG.capstone,IMG.community,IMG.immersion][i]}/>
+     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"/>
      <span aria-hidden className="absolute left-6 top-[58%] text-[28px] text-white/80">&amp;</span>
      <div className="absolute bottom-0 left-0 right-0 border-t border-white/50 p-6 pt-4 text-[16px] leading-relaxed text-white">{t}</div></div>))}
   </div>
@@ -250,11 +259,12 @@ export default function Sections(){
   <Head eyebrow="Instructors & mentors" title="Learn from top 1% business & tech professionals." titleClass="max-w-[840px]"
    sub="Classes delivered by the builders themselves — get professional wisdom and tangible skills to excel in your career"/>
   <div className="mt-10 flex gap-4 overflow-x-auto no-scrollbar pb-2">
-   {[['Mentor One','Marketing'],['Mentor Two','Strategy'],['Mentor Three','Product'],['Mentor Four','Product Consulting'],['Mentor Five','Business Leadership'],['Mentor Six','Operations'],['Mentor Seven','Data']].map(([n,r])=>(
-    <div key={n} className="relative h-[460px] w-[290px] shrink-0 overflow-hidden border border-[#ddd] bg-gradient-to-b from-[#e9e2d8] via-[#a68d70] to-[#2e1c0e] md:h-[520px] md:w-[350px]">
-     <div aria-hidden className="absolute left-1/2 top-[16%] flex h-28 w-28 -translate-x-1/2 items-center justify-center rounded-full bg-[#893f22]/85 text-[40px] font-bold text-white">{n.split(' ')[1][0]}</div>
-     <div className="absolute bottom-0 left-0 right-0 p-6 text-white"><p className="text-[13px] uppercase tracking-widest text-white/70">Placeholder mentor</p>
-      <h3 className="mt-1 text-[24px] font-medium">{r}</h3><p className="text-[15px] text-white/85">{n}</p></div></div>))}
+   {[['Mentor One','Marketing'],['Mentor Two','Strategy'],['Mentor Three','Product'],['Mentor Four','Product Consulting'],['Mentor Five','Business Leadership'],['Mentor Six','Operations'],['Mentor Seven','Data']].map(([n,r],i)=>(
+    <div key={n} className="relative h-[460px] w-[290px] shrink-0 overflow-hidden border border-[#ddd] md:h-[520px] md:w-[350px]">
+     <Fill src={[IMG.mentorWoman,IMG.mentorMan,IMG.alumniWoman,IMG.boardroom,IMG.workshop,IMG.community,IMG.capstone][i]} pos="top"/>
+     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"/>
+     <div className="absolute bottom-0 left-0 right-0 p-6 text-white"><p className="text-[13px] uppercase tracking-widest text-white/70">Mentor</p>
+      <h3 className="mt-1 text-[24px] font-medium">{r}</h3></div></div>))}
   </div>
  </section>
 
@@ -285,8 +295,8 @@ export default function Sections(){
   <div className="mt-6 bg-[#380d02] p-5 md:p-8">
    <div className="grid gap-8 lg:grid-cols-2">
     <div>
-     <div className="relative flex h-[280px] items-center justify-center overflow-hidden md:h-[340px]" style={{background:'linear-gradient(135deg,#d97706,#893f22 60%,#5c1d0a)'}}>
-      <span aria-hidden className="text-[110px] font-light text-[#ffe3c2]">✦</span></div>
+     <div className="relative h-[280px] overflow-hidden md:h-[340px]">
+      <Fill src={IMG.workshop} alt="Professionals learning AI workflows in a workshop"/></div>
      <div className="mt-4 bg-white/[.06] p-6 text-white">
       <p className="text-[13px] uppercase tracking-[.16em] text-white/70">How is this module future proof</p>
       <p className="mt-3 max-w-[420px] text-[16px] leading-relaxed">AI tools will keep changing. Knowing how AI reasons, where it fails, and what it can't do keeps you in control.</p>
@@ -320,7 +330,7 @@ export default function Sections(){
        <span className="mt-1 block text-[20px] font-semibold">{t}</span>
        <span className="mt-1 block text-[15px] text-[#555]">{d}</span></span>
       <span className="text-[22px]">{openMod===i?'−':'+'}</span></button>
-     {openMod===i&&<p className="px-2 pb-6 text-[15px] text-[#555] md:px-6">Placeholder module detail — topics, projects and outcomes for this phase.</p>}
+     {openMod===i&&<p className="px-2 pb-6 text-[15px] text-[#555] md:px-6">Topics, projects and outcomes for this phase are covered in the detailed brochure.</p>}
     </div>))}
   </div>
  </section>
@@ -332,14 +342,16 @@ export default function Sections(){
    sub="Build a ready-to-ship working solution for a chosen track and deploy it in the real world to be used by real users."/>
   <div className="mt-10 grid gap-6 md:grid-cols-2">
    {[['Product & Tech','AI Personalisation Engine for Retention','Users are not engaging. Build an AI-first product that personalises content, learns from behaviour, and creates loops that keep users coming back.',['Recommendation ML','Behavioural Data','A/B Testing'],'STREAM','AI used to personalise content and optimise retention loops'],
-     ['Operations & Supply Chain','AI Supply Chain Engine for Quick Commerce','Stock-outs here, dead inventory there. Build an AI-driven supply chain that forecasts demand and optimises logistics in real time.',['Demand Forecasting','Logistics ML','Python'],'quickcart','AI used to forecast demand and optimise inventory allocation']].map(([cat,t,d,tags,word,foot])=>(
+     ['Operations & Supply Chain','AI Supply Chain Engine for Quick Commerce','Stock-outs here, dead inventory there. Build an AI-driven supply chain that forecasts demand and optimises logistics in real time.',['Demand Forecasting','Logistics ML','Python'],'quickcart','AI used to forecast demand and optimise inventory allocation']].map(([cat,t,d,tags,word,foot],i)=>(
     <div key={t} className="border border-[#e2e2e2]">
      <div className="p-6 md:p-7"><p className="text-[13px] uppercase tracking-[.14em]">{cat}</p>
       <h3 className="mt-3 text-[22px] font-bold leading-snug md:text-[24px]">{t}</h3>
       <p className="mt-3 text-[15px] leading-relaxed text-[#444]">{d}</p>
       <div className="mt-4 flex flex-wrap gap-2">{tags.map(x=><span key={x} className="border border-[#ddd] px-2.5 py-1 text-[12px] uppercase tracking-wider">{x}</span>)}</div></div>
-     <div className="flex h-[300px] items-center justify-center md:h-[340px]" style={{background:'linear-gradient(160deg,#b45309,#893f22 55%,#5c1d0a)'}}>
-      <div className="w-[68%] rounded-2xl bg-white px-6 py-10 text-center shadow-xl">
+     <div className="relative flex h-[300px] items-center justify-center overflow-hidden md:h-[340px]">
+      <Fill src={[IMG.capstone,IMG.boardroom][i]}/>
+      <div aria-hidden className="absolute inset-0 bg-black/25"/>
+      <div className="relative w-[68%] rounded-2xl bg-white/95 px-6 py-10 text-center shadow-xl">
        <p aria-hidden className="mb-6 text-left text-[12px] tracking-[.5em]"><span className="text-[#22c55e]">●</span><span className="text-[#eab308]">●</span><span className="text-[#ef4444]">●</span></p>
        <p className="text-[38px] font-extrabold tracking-tight text-[#893f22] md:text-[48px]">{word}</p></div></div>
      <p className="bg-[#380d02] px-6 py-3.5 text-[14px] text-white/90"><span className="mr-2 text-[#e85d04]">✳</span>{foot}</p>
@@ -370,8 +382,9 @@ export default function Sections(){
  <section className={`${wrap} pb-16 md:pb-20`}>
   <Head eyebrow="Campus immersion" title="In-person immersion where the cohort becomes a community" 
    sub="Connect, network and build with your stellar peers. Get noticed and build life-long relationships."/>
-  <div className="relative mt-10 h-[420px] overflow-hidden md:h-[519px]" style={{background:'linear-gradient(180deg,#8a6a4f,#4a2c17 60%,#241105)'}}>
-   <div aria-hidden className="absolute inset-0 opacity-40" style={{background:'radial-gradient(circle at 25% 35%,#e8cfa8 0,transparent 35%),radial-gradient(circle at 70% 25%,#d9b98c 0,transparent 30%)'}}/>
+  <div className="relative mt-10 h-[420px] overflow-hidden md:h-[519px]">
+   <Fill src={IMG.immersion} alt="Cohort networking at an in-person immersion"/>
+   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"/>
    <div className="absolute bottom-0 left-0 right-0 flex flex-col gap-6 p-6 text-white md:flex-row md:items-end md:justify-between md:p-10">
     <div><h3 className="text-[30px] font-semibold md:text-[40px]">PGP Immersion 2026</h3>
      <p className="mt-2 max-w-[520px] text-[15px] text-white/90">Two days. Real problem statements. Sessions with founders and leaders — on campus, in person.</p></div>
@@ -379,14 +392,14 @@ export default function Sections(){
      <div key={b}><p className="text-[30px] font-bold text-[#ffb066]">{a}</p><p className="text-[14px] text-white/85">{b}</p></div>))}</div>
    </div>
   </div>
-  <div className="mt-4 grid gap-4 md:grid-cols-2"><ImgPanel h="h-[260px] md:h-[340px]"/><ImgPanel h="h-[260px] md:h-[340px]"/></div>
+  <div className="mt-4 grid gap-4 md:grid-cols-2"><ImgPanel h="h-[260px] md:h-[340px]" src={IMG.community}/><ImgPanel h="h-[260px] md:h-[340px]" src={IMG.workshop}/></div>
   <h3 className="mt-12 text-[22px] font-semibold md:text-[24px]">Projects built during 24 Hour AI Hackathon</h3>
   <div className="mt-6 flex gap-4 overflow-x-auto no-scrollbar pb-2">
    {[['LeadFlow — Move Every Lead Forward, Fast','An AI system that scores, enriches, and responds to leads in under 60 seconds.'],
      ['The Operations & Decision Copilot','An AI copilot that auto-approves routine invoices and flags exceptions.'],
-     ['The Document Copilot','An AI assistant that reads contracts and surfaces the clauses that matter.']].map(([t,d])=>(
+     ['The Document Copilot','An AI assistant that reads contracts and surfaces the clauses that matter.']].map(([t,d],i)=>(
     <div key={t} className="flex w-[430px] shrink-0 border border-[#e2e2e2] max-md:w-[340px]">
-     <div aria-hidden className="flex w-[38%] shrink-0 items-center justify-center text-[30px] font-bold text-white" style={{background:'linear-gradient(160deg,#d97706,#7a3418)'}}>✦</div>
+     <div className="relative w-[38%] shrink-0 overflow-hidden"><Fill src={[IMG.workshop,IMG.capstone,IMG.boardroom][i]}/></div>
      <div className="p-5"><h4 className="text-[18px] font-bold leading-snug">{t}</h4><p className="mt-3 border-t border-[#eee] pt-3 text-[14px] leading-relaxed text-[#666]">{d}</p></div></div>))}
   </div>
  </section>
@@ -395,9 +408,10 @@ export default function Sections(){
  {/* Video strip */}
  <section className="overflow-hidden pb-16 md:pb-20">
   <div className="flex gap-4 overflow-x-auto no-scrollbar px-0">
-   <div className="relative h-[440px] w-[340px] shrink-0 bg-black md:h-[560px] md:w-[400px]">
+   <div className="relative h-[440px] w-[340px] shrink-0 overflow-hidden bg-black md:h-[560px] md:w-[400px]">
+    <Fill src={IMG.immersion} pos="top"/><div aria-hidden className="absolute inset-0 bg-black/30"/>
     <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-white px-5 py-3 text-[16px] font-medium">▶ Play Video</span></div>
-   {[0,1,2].map(i=><div key={i} aria-hidden className="h-[440px] w-[300px] shrink-0 bg-gradient-to-b from-[#555] to-[#222] md:h-[520px] md:w-[340px]"/>)}
+   {[IMG.community,IMG.workshop,IMG.capstone].map((src,i)=><div key={i} className="relative h-[440px] w-[300px] shrink-0 overflow-hidden md:h-[520px] md:w-[340px]"><Fill src={src} pos="top"/></div>)}
   </div>
  </section>
 
@@ -411,10 +425,10 @@ export default function Sections(){
   </div>
   <h3 className="mt-14 text-[22px] font-semibold md:text-[24px]">Alumni — where they are now</h3>
   <div className="mt-6 flex gap-4 overflow-x-auto no-scrollbar pb-2">
-   {[['Alum One','Growth Marketing','Financial Analyst'],['Alum Two','Category Associate','Content Marketer'],['Alum Three','Generalist','Analyst'],['Alum Four','Product Manager','Business Analyst']].map(([n,now,pre])=>(
+   {[['Alum One','Growth Marketing','Financial Analyst'],['Alum Two','Category Associate','Content Marketer'],['Alum Three','Generalist','Analyst'],['Alum Four','Product Manager','Business Analyst']].map(([n,now,pre],i)=>(
     <div key={n} className="w-[340px] shrink-0 border border-[#e2e2e2] p-6 md:w-[400px]">
-     <div className="flex items-center gap-4"><span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f0e2d4] font-bold text-[#893f22]">{n.split(' ')[1][0]}</span>
-      <p className="text-[18px] font-semibold">{n} <span className="text-[13px] font-normal text-[#999]">(placeholder)</span></p></div>
+     <div className="flex items-center gap-4"><span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full"><Fill src={[IMG.alumniWoman,IMG.mentorMan,IMG.mentorWoman,IMG.community][i]} pos="top"/></span>
+      <p className="text-[18px] font-semibold">Alumni</p></div>
      <p className="mt-6 text-[15px]">{now}</p><p className="mt-4 border-l border-[#ccc] pl-4 text-[13px] uppercase tracking-widest text-[#888]">Pre program<br/><span className="text-[14px] normal-case tracking-normal text-[#444]">{pre}</span></p></div>))}
   </div>
  </section>
@@ -427,11 +441,13 @@ export default function Sections(){
    <div aria-hidden className="absolute left-0 right-0 top-[13px] hidden h-[10px] bg-[#f2f2f2] md:block"/>
    {[['The Beginnings','2019','Launched to rebuild education for the modern professional.'],
      ['Major Impact','2023','Placed more learners than ever, across top companies.'],
-     ['Launching Campus','2024','Launched an offline campus for the AI era.']].map(([label,year,d])=>(
+     ['Launching Campus','2024','Launched an offline campus for the AI era.']].map(([label,year,d],i)=>(
     <div key={year} className="relative">
      <span aria-hidden className="relative z-10 flex h-[26px] w-[26px] items-center justify-center bg-[#e85d04]"><span className="h-2.5 w-2.5 bg-white"/></span>
      <p className="mt-4 text-[16px] text-[#893f22]">{label}</p>
-     <div className="relative mt-5 h-[340px] overflow-hidden bg-gradient-to-b from-[#f0e9e0] via-[#b39a7d] to-[#3a3a3a] md:h-[400px]">
+     <div className="relative mt-5 h-[340px] overflow-hidden md:h-[400px]">
+      <Fill src={[IMG.workshop,IMG.community,IMG.immersion][i]}/>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"/>
       <div className="absolute bottom-0 left-0 right-0 p-6 text-white"><p className="text-[40px] font-bold">{year}</p><p className="mt-1 text-[15px] leading-relaxed">{d}</p></div></div>
     </div>))}
   </div>
@@ -446,7 +462,7 @@ export default function Sections(){
      ['A curriculum that stays current',['Modules reviewed and updated regularly','Become go-to talent with the curriculum keeping you up to date','Designed with senior practitioners actively building in industry']],
      ['Exposure to the frontier of AI',['Work with frontier AI labs and tools','Become go-to talent as the curriculum stays current','Designed with senior practitioners in the industry']]].map(([t,items],i)=>(
     <div key={t} className="border border-[#e2e2e2]">
-     <div aria-hidden className="h-[180px]" style={{background:'linear-gradient(160deg,#a34a24,#6e3013)'}}/>
+     <div className="relative h-[180px] overflow-hidden"><Fill src={[IMG.boardroom,IMG.workshop,IMG.capstone][i]}/></div>
      <div className="p-6 md:p-7"><p className="text-[18px] font-bold text-[#893f22]">0{i+1}</p>
       <h3 className="mt-2 text-[22px] font-semibold leading-snug md:text-[24px]">{t}</h3>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-[#666]">{items.map(x=><li key={x}>{x}</li>)}</ul></div></div>))}
@@ -465,11 +481,13 @@ export default function Sections(){
      ['Investor Four','Partner — Ventures','Early backer of category-defining startups.'],
      ['Investor Five','Founder — SaaS','Scaled a global software business.']].map(([n,r,d],i)=>(
     <button key={n} onClick={()=>setInvestor(i)} aria-expanded={investor===i}
-     className={`h-[320px] shrink-0 border border-[#e2e2e2] p-6 text-left transition-all ${investor===i?'w-[420px] max-md:w-[320px]':'w-[150px]'}`}>
-     {investor===i?<span className="flex h-full flex-col justify-center pl-[38%] max-md:pl-0">
+     className={`relative h-[320px] shrink-0 overflow-hidden border border-[#e2e2e2] p-6 text-left transition-all ${investor===i?'w-[420px] max-md:w-[320px]':'w-[150px]'}`}>
+     <Fill src={[IMG.mentorMan,IMG.alumniWoman,IMG.mentorWoman,IMG.boardroom,IMG.community][i]} pos="top"/>
+     <span aria-hidden className={`absolute inset-0 ${investor===i?'bg-white/88':'bg-black/25'}`}/>
+     {investor===i?<span className="relative flex h-full flex-col justify-center pl-[38%] max-md:pl-0">
        <span className="text-[20px] font-bold">{n}</span><span className="mt-1 text-[14px]">{r}</span>
-       <span className="mt-4 text-[14px] leading-relaxed text-[#666]">{d} <span className="text-[#999]">(placeholder)</span></span></span>
-      :<span aria-hidden className="flex h-full items-end text-[28px] font-bold text-[#d8c6b2]">{n.split(' ')[1][0]}</span>}
+       <span className="mt-4 text-[14px] leading-relaxed text-[#666]">{d}</span></span>
+      :<span aria-hidden className="relative flex h-full items-end text-[28px] font-bold text-white drop-shadow">{n.split(' ')[1][0]}</span>}
     </button>))}
   </div>
  </section>
@@ -478,9 +496,9 @@ export default function Sections(){
  <section className={`${wrap} pb-16 md:pb-20`}>
   <Head eyebrow="Community" title="Build your next network here."
    sub="37,000+ professionals from all across India. Your cohort isn't just who you learn with — it's who you call when it matters."/>
-  <div aria-hidden className="mt-10 grid h-[220px] grid-cols-4 gap-1 md:h-[260px] md:grid-cols-8">
-   {['#c98a5a','#7a4a2a','#e0b98a','#5c3a22','#a8763e','#8a5a34','#d9a86c','#6e4526'].map((c,i)=>(
-    <div key={i} style={{background:`linear-gradient(160deg,${c},#2e1c0e)`}} className={i%3===0?'row-span-1':''}/>))}
+  <div className="mt-10 grid h-[220px] grid-cols-4 gap-1 md:h-[260px] md:grid-cols-8">
+   {[IMG.community,IMG.immersion,IMG.workshop,IMG.alumniWoman,IMG.capstone,IMG.mentorWoman,IMG.boardroom,IMG.mentorMan].map((src,i)=>(
+    <div key={i} className="relative overflow-hidden"><Fill src={src} pos={['center','top','left','top','center','top','right','top'][i]}/></div>))}
   </div>
  </section>
 
